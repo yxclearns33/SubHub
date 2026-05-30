@@ -1,0 +1,386 @@
+
+<h2 class="sr-only">Subhub home page mockup with real images in Groupon style</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.page{background:#fff;font-family:var(--font-sans);max-width:480px;margin:0 auto;}
+.topbar{background:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F0F0F0;position:sticky;top:0;z-index:10;}
+.logo{font-size:20px;font-weight:500;letter-spacing:-0.03em;color:#09090B;}
+.logo span{color:#6366F1;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.icon-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F7F7F7;border:none;cursor:pointer;}
+.signin-btn{padding:7px 16px;border-radius:20px;background:#6366F1;color:#fff;font-size:12px;font-weight:500;border:none;cursor:pointer;}
+.promo-bar{background:#1a1a2e;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;}
+.promo-text{color:#fff;font-size:11px;}
+.promo-text span{color:#818CF8;font-weight:500;}
+.promo-btn{padding:4px 12px;border-radius:20px;background:#6366F1;color:#fff;font-size:10px;font-weight:500;border:none;cursor:pointer;}
+.search-wrap{padding:10px 16px;background:#fff;border-bottom:1px solid #F0F0F0;}
+.search-box{display:flex;align-items:center;gap:8px;background:#F5F5F5;border-radius:24px;padding:10px 16px;border:1.5px solid #6366F1;}
+.search-txt{font-size:13px;color:#9CA3AF;flex:1;}
+.search-ico{width:28px;height:28px;border-radius:50%;background:#6366F1;display:flex;align-items:center;justify-content:center;}
+.loc-row{display:flex;align-items:center;gap:6px;margin-top:8px;padding:0 4px;}
+.loc-txt{font-size:12px;color:#374151;font-weight:500;}
+.loc-change{font-size:11px;color:#6366F1;}
+.cats{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #F0F0F0;background:#fff;}
+.cat-pill{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;border:1px solid #E5E7EB;background:#fff;white-space:nowrap;font-size:12px;color:#374151;cursor:pointer;flex-shrink:0;}
+.cat-pill.active{background:#EEF2FF;border-color:#6366F1;color:#4F46E5;font-weight:500;}
+.section{padding:16px 0;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;}
+.sec-title{font-size:16px;font-weight:500;color:#09090B;letter-spacing:-0.01em;}
+.sec-sub{font-size:11px;color:#9CA3AF;}
+.sec-see{font-size:12px;color:#6366F1;font-weight:500;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;}
+.deal-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #F0F0F0;cursor:pointer;}
+.deal-card:hover{border-color:#C7D2FE;}
+.card-img-wrap{position:relative;overflow:hidden;}
+.card-img{width:100%;height:140px;object-fit:cover;display:block;}
+.card-badge{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:9px;font-weight:500;color:#fff;}
+.heart-btn{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;}
+.card-body{padding:10px;}
+.card-biz{font-size:10px;color:#9CA3AF;margin-bottom:3px;}
+.card-name{font-size:12px;font-weight:500;color:#09090B;line-height:1.35;margin-bottom:6px;}
+.price-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px;}
+.price-now{font-size:15px;font-weight:500;color:#09090B;}
+.price-mo{font-size:10px;color:#9CA3AF;font-weight:400;}
+.price-was{font-size:11px;color:#9CA3AF;text-decoration:line-through;}
+.save-tag{font-size:9px;color:#fff;background:#16A34A;padding:2px 6px;border-radius:3px;font-weight:500;}
+.meta-row{display:flex;align-items:center;gap:4px;}
+.stars{color:#F59E0B;font-size:10px;}
+.rating{font-size:10px;color:#374151;}
+.reviews{font-size:10px;color:#9CA3AF;}
+.dist{font-size:10px;color:#9CA3AF;margin-left:auto;}
+.wide-row{display:flex;flex-direction:column;gap:10px;padding:0 16px;}
+.wide-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #F0F0F0;display:flex;cursor:pointer;}
+.wide-img{width:110px;height:110px;object-fit:cover;flex-shrink:0;}
+.wide-body{padding:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+.wide-tag{display:inline-block;font-size:9px;color:#4F46E5;background:#EEF2FF;padding:2px 7px;border-radius:3px;font-weight:500;margin-bottom:4px;}
+.wide-name{font-size:12px;font-weight:500;color:#09090B;line-height:1.3;margin-bottom:4px;}
+.wide-biz{font-size:10px;color:#9CA3AF;margin-bottom:6px;}
+.wide-bottom{display:flex;align-items:center;justify-content:space-between;}
+.wide-price{font-size:14px;font-weight:500;color:#09090B;}
+.wide-save{font-size:9px;color:#fff;background:#16A34A;padding:2px 6px;border-radius:3px;}
+.sub-btn{padding:6px 14px;border-radius:20px;background:#6366F1;color:#fff;font-size:10px;font-weight:500;border:none;cursor:pointer;}
+.refer-banner{margin:8px 16px;border-radius:12px;background:linear-gradient(135deg,#EEF2FF,#F5F3FF);border:1px solid #C7D2FE;padding:14px;display:flex;align-items:center;gap:12px;}
+.refer-ico{font-size:28px;}
+.refer-body h3{font-size:13px;font-weight:500;color:#3730A3;margin-bottom:3px;}
+.refer-body p{font-size:10px;color:#6366F1;line-height:1.4;}
+.refer-cta{margin-left:auto;padding:7px 14px;border-radius:20px;background:#6366F1;color:#fff;font-size:10px;font-weight:500;border:none;cursor:pointer;white-space:nowrap;}
+.divider{height:8px;background:#F7F7F7;}
+.bot-nav{display:flex;background:#fff;border-top:1px solid #F0F0F0;padding:10px 0 6px;position:sticky;bottom:0;}
+.bot-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bot-lbl{font-size:9px;color:#9CA3AF;}
+.bot-lbl.act{color:#6366F1;}
+.bot-dot{width:4px;height:4px;border-radius:50%;background:#6366F1;margin-top:1px;}
+</style>
+
+<div class="page">
+  <div class="topbar">
+    <div class="logo">Sub<span>Hub</span></div>
+    <div class="topbar-right">
+      <button class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="signin-btn">Sign in</button>
+    </div>
+  </div>
+
+  <div class="promo-bar">
+    <div class="promo-text">Save up to <span>50% every month</span> with subscriptions</div>
+    <button class="promo-btn">Browse</button>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-txt">Search restaurants, gyms, salons...</span>
+      <div class="search-ico">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+    </div>
+    <div class="loc-row">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="loc-txt">London, UK</span>
+      <span class="loc-change">Change</span>
+    </div>
+  </div>
+
+  <div class="cats">
+    <div class="cat-pill active">All deals</div>
+    <div class="cat-pill">🍽️ Food</div>
+    <div class="cat-pill">💪 Fitness</div>
+    <div class="cat-pill">💅 Beauty</div>
+    <div class="cat-pill">🎭 Events</div>
+    <div class="cat-pill">🚗 Auto</div>
+    <div class="cat-pill">💎 Luxury</div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">Discover local deals</div>
+        <div class="sec-sub">500+ subscriptions near you</div>
+      </div>
+      <span class="sec-see">Map view</span>
+    </div>
+    <div class="grid2">
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80" alt="Wings" onerror="this.style.background='#FEF3C7';this.style.display='flex';this.innerHTML='🍗'"/>
+          <div class="card-badge" style="background:rgba(0,0,0,0.55);">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Popular
+          </div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">Wing House · Shoreditch</div>
+          <div class="card-name">5 chicken wing portions per month</div>
+          <div class="price-row">
+            <span class="price-now">£29</span><span class="price-mo">/mo</span>
+            <span class="price-was">£48</span>
+            <span class="save-tag">-40%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating">4.8</span>
+            <span class="reviews">(142)</span>
+            <span class="dist">0.8mi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Gym"/>
+          <div class="card-badge" style="background:rgba(124,58,237,0.85);">New</div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">FitLife Studio · Camden</div>
+          <div class="card-name">8 fitness classes per month</div>
+          <div class="price-row">
+            <span class="price-now">£45</span><span class="price-mo">/mo</span>
+            <span class="price-was">£69</span>
+            <span class="save-tag">-35%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating">4.7</span>
+            <span class="reviews">(89)</span>
+            <span class="dist">1.2mi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="Salon"/>
+          <div class="card-badge" style="background:rgba(219,39,119,0.85);">Best rated</div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">Glow Studio · Brixton</div>
+          <div class="card-name">Monthly wash, cut & blowdry</div>
+          <div class="price-row">
+            <span class="price-now">£35</span><span class="price-mo">/mo</span>
+            <span class="price-was">£57</span>
+            <span class="save-tag">-38%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating">5.0</span>
+            <span class="reviews">(203)</span>
+            <span class="dist">0.5mi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&q=80" alt="Coffee"/>
+          <div class="card-badge" style="background:rgba(0,0,0,0.55);">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Hot deal
+          </div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">Brew Lab · Soho</div>
+          <div class="card-name">Daily coffee all month long</div>
+          <div class="price-row">
+            <span class="price-now">£19</span><span class="price-mo">/mo</span>
+            <span class="price-was">£31</span>
+            <span class="save-tag">-39%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★</span>
+            <span class="rating">4.5</span>
+            <span class="reviews">(67)</span>
+            <span class="dist">1.5mi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80" alt="Yoga"/>
+          <div class="card-badge" style="background:rgba(5,150,105,0.85);">Save 30%</div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">Zen Space · Greenwich</div>
+          <div class="card-name">Unlimited yoga sessions</div>
+          <div class="price-row">
+            <span class="price-now">£39</span><span class="price-mo">/mo</span>
+            <span class="price-was">£56</span>
+            <span class="save-tag">-30%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★</span>
+            <span class="rating">4.6</span>
+            <span class="reviews">(54)</span>
+            <span class="dist">2.1mi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?w=400&q=80" alt="Boxing"/>
+          <div class="card-badge" style="background:rgba(239,68,68,0.9);">Save 45%</div>
+          <button class="heart-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-biz">BoxFit · Hackney</div>
+          <div class="card-name">6 boxing sessions per month</div>
+          <div class="price-row">
+            <span class="price-now">£55</span><span class="price-mo">/mo</span>
+            <span class="price-was">£100</span>
+            <span class="save-tag">-45%</span>
+          </div>
+          <div class="meta-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating">4.9</span>
+            <span class="reviews">(118)</span>
+            <span class="dist">0.9mi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">Closest to you</div>
+        <div class="sec-sub">Within 1 mile</div>
+      </div>
+      <span class="sec-see">See all</span>
+    </div>
+    <div class="wide-row">
+      <div class="wide-card">
+        <img class="wide-img" src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=300&q=80" alt="Wings"/>
+        <div class="wide-body">
+          <div>
+            <div class="wide-tag">Food &amp; Drink</div>
+            <div class="wide-name">5 wing portions per month</div>
+            <div class="wide-biz">Wing House · 0.4mi away</div>
+          </div>
+          <div class="wide-bottom">
+            <div>
+              <div class="wide-price">£29<span style="font-size:10px;color:#9CA3AF;font-weight:400;">/mo</span></div>
+              <span class="wide-save">Save £19</span>
+            </div>
+            <button class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <img class="wide-img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&q=80" alt="Salon"/>
+        <div class="wide-body">
+          <div>
+            <div class="wide-tag">Beauty</div>
+            <div class="wide-name">Monthly wash, cut &amp; blowdry</div>
+            <div class="wide-biz">Glow Studio · 0.6mi away</div>
+          </div>
+          <div class="wide-bottom">
+            <div>
+              <div class="wide-price">£35<span style="font-size:10px;color:#9CA3AF;font-weight:400;">/mo</span></div>
+              <span class="wide-save">Save £22</span>
+            </div>
+            <button class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <img class="wide-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=300&q=80" alt="Coffee"/>
+        <div class="wide-body">
+          <div>
+            <div class="wide-tag">Food &amp; Drink</div>
+            <div class="wide-name">Daily coffee all month long</div>
+            <div class="wide-biz">Brew Lab · 0.8mi away</div>
+          </div>
+          <div class="wide-bottom">
+            <div>
+              <div class="wide-price">£19<span style="font-size:10px;color:#9CA3AF;font-weight:400;">/mo</span></div>
+              <span class="wide-save">Save £12</span>
+            </div>
+            <button class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" style="padding-bottom:12px;">
+    <div class="refer-banner">
+      <div class="refer-ico">🎁</div>
+      <div class="refer-body">
+        <h3>Refer a friend, earn £5</h3>
+        <p>Share your link — earn every time someone subscribes to any deal</p>
+      </div>
+      <button class="refer-cta">Share</button>
+    </div>
+  </div>
+
+  <div class="bot-nav">
+    <div class="bot-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#6366F1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="bot-lbl act">Home</span>
+      <div class="bot-dot"></div>
+    </div>
+    <div class="bot-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span class="bot-lbl">Explore</span>
+    </div>
+    <div class="bot-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span class="bot-lbl">My Subs</span>
+    </div>
+    <div class="bot-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="bot-lbl">Earn</span>
+    </div>
+    <div class="bot-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="bot-lbl">Profile</span>
+    </div>
+  </div>
+</div>
